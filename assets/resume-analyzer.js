@@ -46,9 +46,14 @@ const ResumeAnalyzer = (() => {
                 return 'Building a strong technical portfolio in your strongest stack';
             },
             suggestion: (skills) => {
-                if (skills.some(s => s.name === 'TypeScript')) return 'Ship a TypeScript portfolio project with tests and deployment';
+                const tips = [
+                    'Add measurable project outcomes and GitHub links to your resume',
+                    'Focus on showing impact with metrics (e.g., improved speed by 30%)',
+                    'Include a dedicated Technical Skills section with categorized tools'
+                ];
+                if (skills.some(s => s.name === 'TypeScript')) return tips[1];
                 if (skills.some(s => s.name === 'React')) return 'Contribute to an open-source React project or build a capstone app';
-                return 'Add measurable project outcomes and GitHub links to your resume';
+                return tips[0];
             },
             courses: (skill) => [
                 { title: `Advanced ${skill} Patterns`, provider: 'Frontend Masters', weeks: 4, match: '96%' },

@@ -3,10 +3,10 @@
 PORT="${PORT:-8080}"
 PORT_ACTIONS="${PORT_ACTIONS:-5055}"
 
-echo "--- Starting Action Server on port $PORT_ACTIONS ---"
+echo "--- Starting Action Server ---"
 rasa run actions -p "$PORT_ACTIONS" &
 
-sleep 5
+sleep 6
 
 echo "--- Starting Rasa Server on port $PORT ---"
 rasa run \

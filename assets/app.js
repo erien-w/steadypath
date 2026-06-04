@@ -333,7 +333,7 @@ function toggleSettings() {
 // For local testing: 'http://localhost:8080/webhooks/rest/webhook'
 // For production: 'https://steadypath-production.up.railway.app/webhooks/rest/webhook'
 const RASA_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-    ? 'http://localhost:8080/webhooks/rest/webhook'
+    ? 'http://localhost:5005/webhooks/rest/webhook'
     : 'https://steadypath-production.up.railway.app/webhooks/rest/webhook';
 
 const SENDER_ID = 'user_' + Math.random().toString(36).substr(2, 9);
@@ -358,7 +358,14 @@ function addChatMessage(text, isUser) {
 
     const contentDiv = document.createElement('div');
     contentDiv.className = 'message-content';
-    contentDiv.textContent = text;
+    
+    if (isUser) {
+        contentDiv.textContent = text;
+    } else {
+        // Render Markdown for bot messages
+        contentDiv.innerHTML = marked.parse(text);
+    }
+    
     messageGroup.appendChild(contentDiv);
 
     chatMessages.appendChild(messageGroup);
@@ -442,7 +449,7 @@ async function sendToRasa(message, metadata = null) {
                 if (botResponse.text) addChatMessage(botResponse.text, false);
             });
         } else {
-            addChatMessage("I’m here with you, and I want to help. Tell me what’s been weighing on you today, and I’ll do my best to support you like a real friend.", false);
+            addChatMessage("I’m here with you, and I want to help. Tell me what’s been weighing on you today, and I’ll do my best to support you.", false);
         }
     } catch (error) {
         console.error('Error:', error);

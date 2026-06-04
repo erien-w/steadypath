@@ -2,12 +2,55 @@ version: "3.1"
 
 rules:
 
-- rule: Say goodbye anytime the user says goodbye
+# Route ALL conversation intents to ChatGPT
+- rule: handle greet with gpt
   steps:
-  - intent: goodbye
-  - action: utter_goodbye
+    - intent: greet
+    - action: action_chatgpt_reply
 
-- rule: Say 'I am a bot' anytime the user challenges
+- rule: handle goodbye with gpt
   steps:
-  - intent: bot_challenge
-  - action: utter_iamabot
+    - intent: goodbye
+    - action: action_chatgpt_reply
+
+- rule: handle mood with gpt
+  steps:
+    - intent: mood_great
+    - action: action_chatgpt_reply
+
+- rule: handle unhappy mood with gpt
+  steps:
+    - intent: mood_unhappy
+    - action: action_chatgpt_reply
+
+- rule: handle support with gpt
+  steps:
+    - intent: ask_support
+    - action: action_chatgpt_reply
+
+- rule: handle career advice with gpt
+  steps:
+    - intent: ask_career_advice
+    - action: action_chatgpt_reply
+
+- rule: handle course recs with gpt
+  steps:
+    - intent: ask_course_recommendation
+    - action: action_chatgpt_reply
+
+- rule: handle fallback with gpt
+  steps:
+    - intent: nlu_fallback
+    - action: action_chatgpt_reply
+
+- rule: handle any other intent with gpt
+  steps:
+    - intent: bot_challenge
+    - action: action_chatgpt_reply
+
+# Keep special actions for resume (but can also use GPT)
+- rule: resume upload
+  steps:
+    - intent: resume_upload
+    - action: action_resume_summary
+    - action: action_chatgpt_reply  # Then let GPT continue
